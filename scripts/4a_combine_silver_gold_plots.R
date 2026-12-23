@@ -191,6 +191,7 @@ ps_silver <- lapply(mois, function (moi) {
 
 wrap_plots(ps_silver)
 
+
 ##### COMBINE ALL #####
 # Patchwork solution
 # gold_wrapped <- patchworkGrob(wrap_plots(ps_gold, guides = "collect") +
@@ -240,3 +241,6 @@ if (save_plot) {
 }
 
 
+# Save source data
+xlsx::write.xlsx2(as.data.frame(results_ranked %>% filter(metric %in% mois)), "data/source_data/fig_3.xlsx", sheetName = "Figure 3a", row.names=FALSE)
+xlsx::write.xlsx2(as.data.frame(df_ranked %>% filter(metric %in% mois)), "data/source_data/fig_3.xlsx", sheetName = "Figure 3b", row.names=FALSE, append = TRUE)

@@ -145,7 +145,7 @@ p3 <- plot_one_ds(results, "RMSE", theme_base_size = theme_base_size) +
   labs(subtitle = "Gold standard") + theme(axis.title.y = element_blank())
 
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_7_c2l.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_7_c2l.pdf",
     width = 7.5, height = 3.5)
 print(p_da + p3 + plot_annotation(tag_levels = list(c('(a)', '', '(b)'))) &
   theme(plot.subtitle = element_text(hjust=0.5, margin = margin(0, 0, 0, 0)),
@@ -183,7 +183,7 @@ plot_ds(results, "RMSE")
 p2 <- plot_ds(results, "RMSE", theme_base_size = theme_base_size)
 
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_8_music.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_8_music.pdf",
     width = 7.5, height = 4)
 print(p1 + p2 + plot_layout(nrow=2, heights=c(1,2)) +
         theme(strip.text.x = element_blank()) +
@@ -197,7 +197,7 @@ results <- read_results(comparison, "destvi")
 
 plot_ds(results, "prc")
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_9_destvi.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_9_destvi.pdf",
     width = 7.5, height = 4.5)
 print(plot_ds(results, "RMSE", theme_base_size = theme_base_size) +
         theme(axis.text.x = element_text(size=5),
@@ -212,7 +212,7 @@ comparison <- c("", "_ccasct", "_ccavst") %>% setNames(c("SCT\nPCA", "SCT\nCCA",
 results <- read_results(comparison, "seurat")
 plot_ds(results, "prc")
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_10_seurat.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_10_seurat.pdf",
     width = 7.5, height = 4.5)
 print(plot_ds(results, "RMSE", theme_base_size = theme_base_size) +
   theme(axis.text.x = element_text(size=5),
@@ -225,7 +225,7 @@ comparison <- c("", "_old") %>% setNames(c("DWLS", "PAGE"))
 results <- read_results(comparison, "spatialdwls")
 plot_ds(results, "prc")
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_11_spatialdwls.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_11_spatialdwls.pdf",
     width = 7.5, height = 4.5)
 print(plot_ds(results, "RMSE", theme_base_size = theme_base_size) +
         theme(axis.text.x = element_text(size=5),
@@ -249,7 +249,7 @@ spotlight_params_table <- data.frame(logfc.threshold = c(1, 0.25, 1),
                                      min_cont = c(0.03, 0, 0.09),
                                      row.names = c("Set1", "Set2", "Set3"))
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_12_spotlight.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_12_spotlight.pdf",
     width = 7.5, height = 6)
 print(p_spot +
         gridExtra::tableGrob(spotlight_params_table,
@@ -275,7 +275,7 @@ plot_one_ds(results, "RMSE")
 p1 <- plot_one_ds(results, "RMSE", dataset_name = "Cerebellum (sc)",
                   theme_base_size = theme_base_size)
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_13_stereoscope.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_13_stereoscope.pdf",
     width = 7.5, height = 2.6)
 print(p1 + p2  + plot_layout(nrow=2) &
         theme(strip.text.y = element_text(size=6),
@@ -288,7 +288,7 @@ comparison <- c("", "_raw") %>% setNames(c("Normalized", "Raw"))
 results <- read_results_one_ds(comparison, "stride", datasets[2])
 plot_one_ds(results, "prc")
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_14_stride.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_14_stride.pdf",
     width = 7.5, height = 1.25)
 print(plot_one_ds(results, "RMSE", dataset_name = "Cerebellum (sc)",
                   theme_base_size = theme_base_size) +
@@ -304,7 +304,7 @@ comparison <- c("_constrained", "") %>% setNames(c("Constrained", "Clusters")) %
 results <- read_results(comparison, "tangram")
 plot_ds(results, "prc")
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_15_tangram.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_15_tangram.pdf",
     width = 7.5, height = 4.5)
 print(plot_ds(results, "RMSE", theme_base_size = theme_base_size) +
         theme(axis.text = element_text(size=5.5),

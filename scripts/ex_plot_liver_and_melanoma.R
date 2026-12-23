@@ -4,7 +4,7 @@ library(ggtext)
 library(cowplot)
 
 theme_base_size <- 10
-dot_size <-c(2.25, 0.75)
+dot_size <-c(2, 0.75)
 stroke_size <- 0.6
 title_size <- 9
 linewidth_size <- 0.25
@@ -128,21 +128,25 @@ df <- lapply(2:4, function (ds) {
                               dist_vessel = as.numeric(visium_annot$dist_closest_vessel),
                               vessel = visium_annot$Vessel)
   }) %>% bind_rows() %>% mutate(dataset=ds)
-}) %>% do.call(rbind, .)
+}) %>% do.call(rbind, .) %>%
+  # Bin values
+  mutate(dist_bin = cut(dist_vessel, breaks=seq(0, 100, 10))) %>%
+  mutate(dist_bin = factor(dist_bin, levels=c(0, levels(dist_bin)))) %>% 
+  replace_na(list(dist_bin = factor(0)))
 
 
-p2_mel <- ggplot(df %>% mutate(method = factor(method, levels = best_performers)), #%>% filter(dataset==2),
-             aes(x=dist_vessel, y=EC)) +
-  geom_point(size=0.01, alpha = 0.5) +
-  geom_smooth(method=stats::loess, se = FALSE, linewidth = 0.5, color="#E41A1C") +
+
+p2_mel <- ggplot(df %>%  mutate(method = factor(method, levels = best_performers)),
+       aes(x=dist_bin, y=EC)) +
+  geom_boxplot(size = 0.15, outlier.stroke = 0, outlier.size=0.3, outlier.alpha = 0.5) +
   facet_wrap(~method, labeller = labeller(method=proper_method_names)) +
-  labs(fill="Cell type", y="Proportions of ECs per spot", x="Distance to nearest vessel (AU)") +
-  scale_x_continuous(breaks=c(0, 50, 100)) +
+  scale_x_discrete(breaks = c("0", "(40,50]", "(90,100]")) +
   scale_y_continuous(breaks=c(0,0.5, 1)) +
+  labs(fill="Cell type", y="Proportions of ECs per spot", x="Distance to nearest vessel (AU)") +
   theme_bw(base_size = theme_base_size) +
   theme(strip.background = element_rect(fill = "white", color="white"),
-    legend.position = "bottom", legend.direction = "horizontal")
-
+        legend.position = "bottom", legend.direction = "horizontal",
+        panel.grid.major.x = element_blank())
 
 
 aligned1 <- cowplot::align_plots(ps_liver[[1]] + theme(legend.position = "none"),
@@ -151,7 +155,8 @@ aligned1 <- cowplot::align_plots(ps_liver[[1]] + theme(legend.position = "none")
                                                legend.title = element_blank(),
                                                legend.text = element_text(size=7, margin=margin(t=2, b=2)),
                                                legend.margin = margin(0, 0, 0, 0),
-                                               axis.title.x = element_text(size=8)),
+                                               axis.text.x = element_text(size=6),
+                                               axis.title.x = element_text(size=7, margin=margin(t=6))),
                                  align = "v", axis="l")
 
 first_row <- plot_grid(aligned1[[1]],
@@ -164,19 +169,31 @@ first_row <- plot_grid(aligned1[[1]],
                        hjust = -0.1, label_size = 9, vjust=0)
 second_row <- plot_grid(aligned1[[2]],
                         NULL,
-                        p2_mel + theme(axis.text = element_text(size=6),
-                                       axis.title = element_text(size=8),
+                        p2_mel + theme(axis.text.y = element_text(size=4.5),
+                                       axis.text.x = element_text(size=4.5, hjust=0.8),
+                                       axis.title = element_text(size=7),
+                                       axis.title.x = element_text(margin=margin(t=8)),
                                        axis.ticks = element_line(linewidth = linewidth_size),
-                                       strip.text = element_text(size=7),
-                                       panel.grid.major = element_line(linewidth = linewidth_size)),
+                                       strip.text = element_text(size=6),
+                                       panel.border = element_rect(linewidth=linewidth_size),
+                                       panel.grid.major.y = element_line(linewidth = linewidth_size-0.1),),
                         nrow = 1, align = "h", axis='bt', labels = c("(b) Melanoma", "", "(c)"),
                         rel_widths=c(0.45, 0.025, 0.55), hjust = -0.1, vjust=0, label_size = 9)
 
-p_cowplot <- plot_grid(NULL, first_row, NULL, second_row, rel_heights = c(0.05, 1, 0.15, 1.2), nrow=4)
+p_cowplot <- plot_grid(NULL, first_row, NULL, second_row, rel_heights = c(0.05, 1, 0.15, 1.3), nrow=4)
 
 pdf("~/Pictures/benchmark_paper/fig_6_liver_melanoma.pdf",
     width=7.5, height=6.5)
 print(p_cowplot)
-
 dev.off()
+
+# library(openxlsx)
+# wb <- buildWorkbook(list("Figure 6a" = as.data.frame(metrics_all %>% filter(metric != "emd") %>% relocate(method) %>% select(-fill_col)),
+#                    "Figure 6b_props" = as.data.frame(props_df),
+#                    "Figure 6b_JSD" = as.data.frame(jsd_df %>% relocate(method)),
+#                    "Figure 6c" =  as.data.frame(df %>% relocate(method))))
+# 
+# 
+# saveWorkbook(wb, "data/source_data/fig_6.xlsx", overwrite = TRUE)
+
 

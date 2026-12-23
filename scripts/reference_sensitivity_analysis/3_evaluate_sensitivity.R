@@ -89,6 +89,13 @@ if (save_plot) {
   print(ps)
 }
 
+
+
+# Save source data
+# xlsx::write.xlsx2(as.data.frame(ss_metrics %>% filter(metric == "jsd") %>% select(method, dataset, dataset_type, rep, value)),
+#   "data/source_data/fig_5.xlsx", sheetName = "Figure 5", row.names=FALSE)
+
+
 #### 2. LIVER ####
 digests <- c("exVivo", "inVivo", "nuclei")
 datasets <- 1:4
@@ -148,7 +155,7 @@ p_liver <- ggplot(liver_metrics %>% mutate(method = factor(method, levels = best
 
 
 if (save_plot) {
-  svg("~/Pictures/benchmark_paper/fig_s15_stability_liver.svg",
+  pdf("~/Pictures/benchmark_paper/fig_s15_stability_liver.pdf",
       width=5.5, height=4.25)
   print(p_liver & theme(plot.title = element_text(size=12),
                         axis.line = element_line(linewidth = boxplot_size),
@@ -292,7 +299,7 @@ ps <- lapply(1:length(mois), function (i) {
 p_combined <- wrap_plots(ps) + plot_layout(nrow=3)
 
 if (save_plot) {
-  svg("~/Pictures/benchmark_paper/fig_s10_stability_change_lineplot.svg",
+  pdf("~/Pictures/benchmark_paper/fig_s10_stability_change_lineplot.pdf",
        width=7.5, height=8.5)
   print(p_combined + theme(axis.title.x = element_text(size=9)) & theme(plot.subtitle = element_text(size=9)))
   dev.off()

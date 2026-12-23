@@ -204,7 +204,7 @@ p_nuc_rep <- wrap_plots(lapply(1:4, function(i) {
   })) + plot_layout(nrow=1)
 
 if (save_plot) {
-  svg("~/Pictures/benchmark_paper/fig_s12_liver_predictions_withref.svg",
+  pdf("~/Pictures/benchmark_paper/fig_s12_liver_predictions_withref.pdf",
        width=8.75, height=6)
   p_combined <- p_nuc_rep /
     (p_pred + theme(axis.text.y = element_text(size = 7),
@@ -504,7 +504,7 @@ best_performers <- aupr_rankings %>% filter(digest != "noEC") %>% group_by(metho
   summarise(summed_rank = sum(rank)) %>%
   arrange(summed_rank) %>% pull(method)
 
-save_plot <- FALSE
+save_plot <- TRUE
 theme_base_size <- ifelse(save_plot, 8, 11)
 boxplot_size <- ifelse(save_plot, 0.25, 0.6)
 p_boxplot <- ggplot(preds_df %>% mutate(method = factor(method, levels=rev(best_performers)),
@@ -528,7 +528,7 @@ p_boxplot <- ggplot(preds_df %>% mutate(method = factor(method, levels=rev(best_
         axis.title.x = element_text(margin = margin(10, 0, 0,0)))
 
 if (save_plot) {
-  svg("~/Pictures/benchmark_paper/fig_s14_liver_ECs_boxplot.svg",
+  pdf("~/Pictures/benchmark_paper/fig_s14_liver_ECs_boxplot.pdf",
        width=5, height=3.5)
   print(p_boxplot + theme(axis.title.x = element_text(size=7, margin=margin(t=5)),
                           legend.key.size = unit(3, "mm"),

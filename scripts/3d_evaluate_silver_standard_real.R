@@ -123,7 +123,7 @@ ps2_wrap <- wrap_plots(ps2, ncol=1) + plot_spacer()
 # Combine plots
 p_combined <- wrap_plots(ps1_wrap, ps2_wrap)
 
-svg("~/Pictures/benchmark_paper/supp_notes_fig_5_compare_real_and_synth.svg",
+pdf("~/Pictures/benchmark_paper/supp_notes_fig_5_compare_real_and_synth.pdf",
        width=7.5, height=7)
 print(p_combined)
 dev.off()

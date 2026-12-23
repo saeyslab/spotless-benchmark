@@ -92,7 +92,7 @@ p2 <- ggplot(props_summ %>% mutate(celltype = factor(celltype, levels=rev(ct_ord
         strip.text = element_text(size=6))
 
 
-svg("~/Pictures/benchmark_paper/fig_s16_melanoma_predictions.svg",
+pdf("~/Pictures/benchmark_paper/fig_s16_melanoma_predictions.pdf",
     width=7.5, height=4)
 print((p1 + p2) +
         patchwork::plot_annotation(tag_levels = list(c("(a) Molecular Cartography", "(b) Predicted proportions on Visium"))) +
@@ -111,7 +111,7 @@ print((p1 + p2) +
 dev.off()
 
 #### 2. CALCULATE JSD + PLOT ####
-resolve_df_mean <- resolve_df %>% group_by(animal_slide, celltype) %>%
+resolve_df_mean <- resolve_df %>% group_by(slide, celltype) %>%
   summarise(mean_props = mean(props))
 
 jsds <- sapply(methods, function(m) {
@@ -202,6 +202,27 @@ df <- lapply(2:4, function (ds) {
   }) %>% bind_rows() %>% mutate(dataset=ds)
 }) %>% do.call(rbind, .)
 
+# Bin values
+df <- df %>% mutate(dist_bin = cut(dist_vessel, breaks=seq(0, 100, 10))) %>%
+  mutate(dist_bin = factor(dist_bin, levels=c(0, levels(dist_bin)))) %>% 
+  replace_na(list(dist_bin = factor(0)))
+
+# Boxplots
+ggplot(df %>%
+         mutate(method = factor(method, levels = best_performers)), #%>% filter(dataset==2),
+       aes(x=dist_bin, y=EC)) +
+  geom_boxplot() +
+  facet_wrap(~method, labeller = labeller(method=proper_method_names)) +
+  scale_x_discrete(breaks = c("0", "(0,10]", "(40,50]", "(90,100]")) +
+  labs(fill="Cell type", y="Proportions of ECs per spot", x="Distance to nearest vessel (AU)") +
+  theme_bw() +
+  theme(strip.background = element_rect(fill = "white", color="white"),
+    legend.position = "bottom", legend.direction = "horizontal",
+    panel.spacing = unit(1, "lines"),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(0, 5, 5, 5))
+
+# Points
 ggplot(df %>% mutate(method = factor(method, levels = best_performers)), #%>% filter(dataset==2),
              aes(x=dist_vessel, y=EC)) +
   geom_point(size=0.1, alpha = 0.5) +

@@ -95,7 +95,7 @@ save_plot <- TRUE
 theme_base_size <- ifelse(save_plot, 8, 11)
 boxplot_size <- ifelse(save_plot, 0.25, 1)
 legend_text_size <- ifelse(save_plot, 7, 9)
-dot_size <- ifelse(save_plot, 0.01, 0.25)
+dot_size <- ifelse(save_plot, 0.3, 0.25)
 label_size <- ifelse(save_plot, 2.5, 1.5)
 #stroke_size <- ifelse(save_plot, 0.75, 1)
 linewidth_size <- ifelse(save_plot, 0.25, 0.5)
@@ -103,14 +103,7 @@ title_size <- ifelse(save_plot, 9, 14)
 subtitle_size <- ifelse(save_plot, 9, 10)
 
 # manual changing
-
-# CD.IC + 2
-# NK -1 (mid1)
-# novel2 + 2
-# B +1 (mid1)
-
 ps <- lapply(1:length(datasets), function(dsi){
-#ps <- lapply(7, function(dsi){
   gc()
   
   # Read in single-cell data
@@ -174,7 +167,7 @@ ps <- lapply(1:length(datasets), function(dsi){
   }
 
   p1 <- ggplot(umap_df, aes(x=UMAP_1, y=UMAP_2, color=celltype)) +
-    geom_point(size=0.1) +
+    geom_point(size=dot_size, stroke=0) +
     geom_shadowtext(data=midpoint, aes(x=mid_1, y=mid_2, label=celltype),
                     color = "black", bg.color = "white", inherit.aes = FALSE, size = label_size) +
     scale_color_manual(values = col_vector) +
@@ -188,12 +181,6 @@ ps <- lapply(1:length(datasets), function(dsi){
           axis.text = element_blank(),
           plot.title = element_text(size=title_size, hjust=0, face = "bold"),
           plot.subtitle = element_text(size=subtitle_size))
-  
-  # p1 <- DimPlot(seurat_obj_scRNA, reduction = "umap",
-  #               group.by = "celltype", pt.size = dot_size,
-  #               label = TRUE, label.box = TRUE,
-  #               label.size = label_size,
-  #               cols = col_vector, repel=TRUE) +
   
   df <- seurat_obj_scRNA@meta.data %>% select(nCount_RNA, nFeature_RNA, celltype)
   
@@ -234,19 +221,19 @@ ps <- lapply(1:length(datasets), function(dsi){
 )
 
 if (save_plot){
-  svg("~/Pictures/benchmark_paper/fig_s9_scRNA_info1.svg",
+  pdf("~/Pictures/benchmark_paper/fig_s9_scRNA_info1.pdf",
       width = 8.5, height = 9)
   print(wrap_plots(ps[1:3], nrow=3))
   dev.off()
   
-  svg("~/Pictures/benchmark_paper/fig_s9_scRNA_info2.svg",
-      width = 8.5, height = 9)
-  print(wrap_plots(ps[4:6], nrow=3))
+  pdf("~/Pictures/benchmark_paper/fig_s9_scRNA_info2.pdf",
+      width = 8.5, height = 12)
+  print(wrap_plots(ps[4:7], nrow=4))
   dev.off()
   
-  svg("~/Pictures/benchmark_paper/fig_s9_scRNA_info3.svg",
-      width = 8.5, height = 3)
-  print(wrap_plots(ps[[7]], nrow=1))
+  # svg("~/Pictures/benchmark_paper/fig_s9_scRNA_info3.svg",
+  #     width = 8.5, height = 3)
+  # print(wrap_plots(ps[[7]], nrow=1))
   dev.off()
 }
 

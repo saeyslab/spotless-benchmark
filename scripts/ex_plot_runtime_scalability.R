@@ -113,3 +113,7 @@ if (save_plot) {
 } else {
   print(p_cowplot)
 }
+
+# Save source data
+# xlsx::write.xlsx2(as.data.frame(runtime_df %>% select(method, type, dataset, dataset_type, rep, mins)), "data/source_data/fig_7.xlsx", sheetName = "Figure 7a", row.names=FALSE)
+# xlsx::write.xlsx2(as.data.frame(scal_df %>% select(method, spots, genes, mins, min_build, min_total)), "data/source_data/fig_7.xlsx", sheetName = "Figure 7b", row.names=FALSE, append = TRUE)

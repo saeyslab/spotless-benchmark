@@ -144,7 +144,7 @@ p_bottom <- cowplot::plot_grid(p1 + theme(legend.key.size = unit(3, "mm"),
                    align = "v", axis = "tb", nrow=1,
                    rel_widths = c(0.6, 0.03, 0.35))
 
-svg("~/Pictures/benchmark_paper/fig_s13_synthetic_liver.svg",
+pdf("~/Pictures/benchmark_paper/fig_s13_synthetic_liver.pdf",
     width = 8, height=3.5)
 print(cowplot::plot_grid(NULL, p_bottom, rel_heights = c(0.05, 1), ncol=1))
 dev.off()

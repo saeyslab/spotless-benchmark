@@ -337,9 +337,8 @@ p <- wrap_plots(all_plots, ncol = ncells)
 p_patch <- patchworkGrob(p + plot_spacer() + plot_layout(nrow = 2, heights = c(0.995, 0.005)))
 
 # Use tiff because SVG gives a very large file (~10 Mb)
-tiff("~/Pictures/benchmark_paper/fig_s8_prcurves_by_abundance.tiff",
-    width = 7.5, height = 8, units = "in", res = 600,
-    compression = "lzw")
+pdf("~/Pictures/benchmark_paper/fig_s8_prcurves_by_abundance.pdf",
+    width = 7.5, height = 8)
 grid.arrange(p_patch, top = paste0(
   proper_dataset_names[ds], ", ",
   dt %>% str_replace_all("_", " ") %>% str_remove("artificial ")

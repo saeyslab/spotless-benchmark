@@ -141,7 +141,7 @@ p_props <- ggplot(liver_df %>% mutate(annot = factor(annot, levels = rev(ct_orde
   labs(fill="Celltype", y = "Sample", x = "Proportions")
 
 if (save_plot) {
-  svg("~/Pictures/benchmark_paper/fig_s11_liver_atlas_proportions.svg",
+  pdf("~/Pictures/benchmark_paper/fig_s11_liver_atlas_proportions.pdf",
        width=7, height=3)
   print(p_props + theme(legend.key.size = unit(3, "mm")))
   dev.off()

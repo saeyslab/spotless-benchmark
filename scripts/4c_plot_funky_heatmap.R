@@ -300,6 +300,13 @@ p <- funky_heatmap(df_all,
               column_info = column_info,
               column_groups = column_groups,
               palettes = palette)
-# p
+p
 # ggsave("plots/funky_heatmap.png", p, width = p$width * 1.5, height = p$height * 1.5, bg="white")
 ggsave("~/Pictures/benchmark_paper/fig_2_funky_heatmap.pdf", p, width = p$width * 1.5, height = p$height * 1.5, bg="white")
+
+svg("~/Pictures/benchmark_paper/fig_2_funky_heatmap.svg", width = p$width * 1.5, height = p$height * 1.5, bg="white")
+print(p)
+dev.off()
+
+# Save source data
+xlsx::write.xlsx2(as.data.frame(df_all), "data/source_data/fig_2.xlsx", sheetName = "Figure 2", row.names=FALSE)

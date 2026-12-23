@@ -262,3 +262,8 @@ if (save_plot){
 } else {
   print(p_combined)
 }
+
+# Save source data
+# xlsx::write.xlsx2(as.data.frame(metrics %>% filter(metric == "prc") %>% select(-threshold)), "data/source_data/fig_4.xlsx", sheetName = "Figure 4a", row.names=FALSE)
+# xlsx::write.xlsx2(as.data.frame(curve_df %>% select(x, y, method, dsid) %>% rename(celltype_id = dsid)), "data/source_data/fig_4.xlsx", sheetName = "Figure 4b", row.names=FALSE, append = TRUE)
+
