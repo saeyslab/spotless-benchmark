@@ -9,7 +9,7 @@
 for i in {1..3}
 do
 nextflow run main.nf -profile hpc --mode run_standard \
---standards gold_standard_${i} -c standards/standard.config \
+--standard gold_standard_${i} -c standards/standard.config \
 --methods $method #--gpu --file_type h5ad
 done
 
