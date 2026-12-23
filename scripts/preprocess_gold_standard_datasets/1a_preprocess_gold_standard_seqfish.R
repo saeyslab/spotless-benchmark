@@ -70,7 +70,7 @@ if (dataset == "ob"){
   metadata$Region <- coords$Region
 }
 
-### 1. CREATE REFERENSE DATASET ####
+### 1. CREATE REFERENCE DATASET ####
 seurat_obj <- CreateSeuratObject(counts=t(counts[metadata$celltype != "Unannotated",]),
                                  meta.data=metadata[metadata$celltype != "Unannotated",])
 seurat_obj <- RenameCells(seurat_obj, add.cell.id = "cell")
@@ -155,11 +155,16 @@ for (fov_no in 0:6){
   
   ## 1. COUNT MATRIX (genes x spots) ##
   # Sum up counts across all cells belonging to the same spot
-  spot_counts <- data.frame(counts_subset) %>% add_column(index=rownames(meta_subset)) %>%
-    filter(index %in% cells_in_spots$index) %>%
-    column_to_rownames("index") %>% group_by(cells_in_spots$spot_no) %>%
-    summarise(across(everything(), sum)) %>% column_to_rownames(var="cells_in_spots$spot_no") %>%
-    set_colnames(colnames(counts_subset)) %>% set_rownames(paste0("spot_", rownames(.)))
+  spot_counts <- data.frame(counts_subset) %>%
+    add_column(index=rownames(meta_subset)) %>% 
+    filter(index %in% cells_in_spots$index) %>% 
+    left_join(cells_in_spots %>% select(index, spot_no), by="index") %>% 
+    column_to_rownames("index") %>% 
+    group_by(spot_no) %>%
+    summarise(across(everything(), sum)) %>% 
+    column_to_rownames("spot_no") %>%
+    set_colnames(colnames(counts_subset)) %>%
+    set_rownames(paste0("spot_", rownames(.)))
   # Convert to sparse matrix
   spot_counts_sparse <- as(t(spot_counts), "dgCMatrix")
   
